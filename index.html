@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Bouquet &amp; A Letter, For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating petals, hearts and stars are drawn here -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- Top buttons -->
+  <div class="toolbar">
+    <button id="musicBtn" class="pill" type="button" aria-pressed="false">♫ Play music</button>
+    <button id="replayBtn" class="pill" type="button">↻ Replay</button>
+  </div>
+
+  <main>
+    <!-- ===== First screen: bouquet and envelope ===== -->
+    <section id="home" class="hero">
+      <header class="title">
+        <p class="eyebrow">something blooming, just for you</p>
+        <h1 id="heading">For My Dearest</h1>
+        <div class="divider" aria-hidden="true"><span>❦</span></div>
+      </header>
+
+      <div class="stage">
+        <div class="halo" aria-hidden="true"></div>
+
+        <!-- Butterflies -->
+        <div class="butterfly b1" aria-hidden="true"><i></i><i></i></div>
+        <div class="butterfly b2" aria-hidden="true"><i></i><i></i></div>
+        <div class="butterfly b3" aria-hidden="true"><i></i><i></i></div>
+
+        <!-- The flowers are created by script.js -->
+        <svg id="bouquet" viewBox="0 0 600 640" role="img" aria-label="A blooming bouquet of roses, tulips, lavender and small blossoms"></svg>
+
+        <button id="envelope" class="envelope" type="button" aria-label="Open the love letter">
+          <span class="env-back"></span>
+          <span class="env-paper"><span>with all my love ♡</span></span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="seal">♥</span>
+        </button>
+      </div>
+
+      <button id="openBtn" class="btn" type="button">Open My Heart</button>
+    </section>
+
+    <!-- ===== Love letter (hidden until the envelope opens) ===== -->
+    <section id="letter" class="letter-section" hidden>
+      <article class="paper">
+        <span class="ribbon" aria-hidden="true"></span>
+        <p class="date" id="today"></p>
+        <h2 id="greeting"></h2>
+        <div id="letterText" class="letter-text" aria-hidden="true"></div>
+        <!-- Full letter for screen readers -->
+        <div id="letterFull" class="sr-only"></div>
+        <p class="signature" id="signature"></p>
+      </article>
+
+      <div class="actions">
+        <button id="skipBtn" class="btn ghost" type="button">Show whole letter</button>
+        <button id="secretBtn" class="btn" type="button" aria-expanded="false" aria-controls="secret">Reveal a Secret ♡</button>
+        <button id="backBtn" class="btn ghost" type="button">Back to the flowers</button>
+      </div>
+
+      <div id="secret" class="secret" hidden>
+        <div class="big-heart" aria-hidden="true">♥</div>
+        <p id="secretText"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

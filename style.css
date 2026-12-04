@@ -1,0 +1,472 @@
+/* =========================================================
+   1. Theme colors and basics
+   ========================================================= */
+:root {
+  --pink: #f6c1d1;
+  --rose: #d9648a;
+  --deep: #8e3a5c;
+  --cream: #fff8ee;
+  --lavender: #d9cdf3;
+  --white: #ffffff;
+  --script: "Great Vibes", "Dancing Script", cursive;
+  --hand: "Dancing Script", cursive;
+  --serif: "Cormorant Garamond", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--serif);
+  color: var(--deep);
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #fde4ec, #fff8ee, #e9e0fb, #fbd9e6);
+  background-size: 300% 300%;
+  animation: drift 18s ease-in-out infinite;
+}
+@keyframes drift {
+  50% { background-position: 100% 100%; }
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* =========================================================
+   2. Buttons
+   ========================================================= */
+.toolbar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+.pill, .btn {
+  cursor: pointer;
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: .04em;
+  border-radius: 999px;
+  transition: transform .3s, box-shadow .3s;
+}
+.pill {
+  padding: 8px 14px;
+  font-size: .95rem;
+  color: var(--deep);
+  background: rgba(255,255,255,.7);
+  border: 1px solid rgba(217,100,138,.3);
+  backdrop-filter: blur(8px);
+}
+.btn {
+  padding: 13px 34px;
+  font-size: 1.15rem;
+  color: var(--white);
+  background: linear-gradient(120deg, #e57a9d, #b58ad6);
+  border: 1px solid transparent;
+  box-shadow: 0 8px 24px rgba(217,100,138,.4);
+}
+.btn.ghost {
+  color: var(--deep);
+  background: rgba(255,255,255,.65);
+  border-color: rgba(217,100,138,.35);
+  box-shadow: none;
+}
+.pill:hover, .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(217,100,138,.45);
+}
+button:focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   3. First screen
+   ========================================================= */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 16px 20px;
+  text-align: center;
+}
+.title { animation: rise 1.6s ease both; }
+.eyebrow { font-style: italic; font-size: 1.1rem; }
+h1 {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 8vw, 4.6rem);
+  line-height: 1.15;
+  text-shadow: 0 0 24px #fff, 0 0 40px var(--pink);
+}
+.divider { color: var(--rose); }
+.divider span::before, .divider span::after {
+  content: "";
+  display: inline-block;
+  width: 60px;
+  height: 1px;
+  margin: 0 10px;
+  vertical-align: middle;
+  background: var(--rose);
+  opacity: .5;
+}
+
+/* The stage keeps the same shape on every screen size */
+.stage {
+  position: relative;
+  width: min(94vw, 560px, calc((100vh - 290px) * .9375));
+  min-width: min(94vw, 330px);
+  aspect-ratio: 600 / 640;
+  margin: 4px 0 18px;
+}
+.halo {
+  position: absolute;
+  inset: 0 4% 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.95), rgba(246,193,209,.55) 40%, transparent 70%);
+  animation: glow 5s ease-in-out infinite;
+}
+@keyframes glow {
+  50% { transform: scale(1.08); opacity: .7; }
+}
+#bouquet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* =========================================================
+   4. Flower animations
+   ========================================================= */
+.stem {
+  fill: none;
+  stroke: #7da283;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.4s ease forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* "bloom" grows from the centre of each flower */
+.bloom {
+  transform: scale(0) rotate(-50deg);
+  animation: bloom 2s cubic-bezier(.25,1.25,.45,1) forwards;
+}
+@keyframes bloom { to { transform: scale(1) rotate(0); } }
+
+.petal-open {
+  transform: scale(.35);
+  animation: unfold 2.2s ease-out forwards;
+}
+@keyframes unfold { to { transform: scale(1); } }
+
+.sway {
+  transform-origin: 300px 520px;
+  animation: sway 7s ease-in-out infinite;
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-.9deg); }
+  50% { transform: rotate(.9deg); }
+}
+.flower-glow { filter: drop-shadow(0 0 10px rgba(255,190,215,.85)); }
+.fade-in { opacity: 0; animation: fade 1.5s ease forwards; }
+@keyframes fade { to { opacity: 1; } }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   5. Envelope
+   ========================================================= */
+.envelope {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 56%;
+  aspect-ratio: 16 / 10;
+  translate: -50% 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 900px;
+  z-index: 2;
+  filter: drop-shadow(0 14px 22px rgba(142,58,92,.3));
+  animation: rise 1.4s 1.2s ease both;
+  transition: scale .3s;
+}
+.envelope:hover { scale: 1.04; }
+.envelope > span { position: absolute; display: block; }
+
+.env-back {
+  inset: 0;
+  border-radius: 8px;
+  background: #e9a9bf;
+}
+.env-paper {
+  left: 7%;
+  right: 7%;
+  top: 8%;
+  height: 80%;
+  padding-top: 8%;
+  background: var(--cream);
+  border-radius: 4px;
+  font-family: var(--hand);
+  font-size: clamp(.9rem, 3.4vw, 1.3rem);
+  color: var(--deep);
+  z-index: 1;
+  transition: transform 1s .7s ease;
+}
+.env-front {
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(105deg, #fbd5e0, #f8c6d6 50%, #fcdbe5);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  z-index: 2;
+}
+.env-flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 62%;
+  background: linear-gradient(#f3b4c9, #fbd0de);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  z-index: 3;
+  transition: transform .8s ease, z-index 0s .4s;
+}
+.envelope .seal {
+  left: 50%;
+  top: 59%;
+  width: 17%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: clamp(1.1rem, 4vw, 1.8rem);
+  color: #ffe3ec;
+  background: radial-gradient(circle at 35% 30%, #ee7f9f, #a92f59);
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,.2), 0 3px 8px rgba(100,20,50,.4);
+  z-index: 4;
+  animation: heartbeat 1.8s ease-in-out infinite;
+  transition: opacity .4s, transform .4s;
+}
+@keyframes heartbeat {
+  15% { scale: 1.12; }
+  30% { scale: 1; }
+}
+
+/* Opened state (class added by JavaScript) */
+.envelope.open .seal { opacity: 0; transform: scale(2); }
+.envelope.open .env-flap { transform: rotateX(180deg); z-index: 0; }
+.envelope.open .env-paper { transform: translateY(-62%); }
+
+/* =========================================================
+   6. Butterflies
+   ========================================================= */
+.butterfly {
+  position: absolute;
+  width: 46px;
+  height: 38px;
+  z-index: 3;
+  pointer-events: none;
+  animation: flutter 11s ease-in-out infinite;
+}
+.butterfly::after { /* body */
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 7px;
+  width: 4px;
+  height: 26px;
+  border-radius: 4px;
+  background: #8e3a5c;
+}
+.butterfly i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 23px;
+  height: 38px;
+  transform-origin: right;
+  animation: flapL .5s ease-in-out infinite alternate;
+}
+.butterfly i::before, .butterfly i::after { /* upper and lower wing */
+  content: "";
+  position: absolute;
+  right: 0;
+  background: radial-gradient(circle at 35% 35%, #fff 0 2px, #f3a9c3 4px, #b9a3e3);
+}
+.butterfly i::before { top: 0; width: 23px; height: 23px; border-radius: 80% 20% 10% 60%; }
+.butterfly i::after  { top: 22px; width: 17px; height: 16px; border-radius: 40% 10% 60% 70%; }
+.butterfly i:last-child {
+  scale: -1 1; /* mirror image of the left wing, flipped around the body */
+}
+@keyframes flapL { to { transform: scaleX(.55); } }
+@keyframes flutter {
+  25% { translate: 22px -26px; rotate: 12deg; }
+  50% { translate: -8px -40px; rotate: -8deg; }
+  75% { translate: -26px -12px; rotate: 6deg; }
+}
+.b1 { left: 0; top: 24%; }
+.b2 { right: 2%; top: 9%; animation-delay: -4s; scale: .8; }
+.b3 { right: 6%; top: 62%; animation-delay: -7s; scale: .65; }
+
+/* =========================================================
+   7. Love letter
+   ========================================================= */
+.letter-section {
+  min-height: 100vh;
+  padding: 80px 16px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: rise 1.1s ease both;
+}
+.paper {
+  position: relative;
+  width: min(100%, 660px);
+  padding: clamp(40px, 7vw, 60px) clamp(22px, 7vw, 64px) 40px;
+  border-radius: 6px;
+  /* paper texture: soft stains + faint fibres */
+  background:
+    radial-gradient(circle at 12% 18%, rgba(214,170,120,.14), transparent 30%),
+    radial-gradient(circle at 88% 82%, rgba(214,170,120,.18), transparent 34%),
+    repeating-linear-gradient(93deg, rgba(160,120,80,.035) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(2deg, rgba(160,120,80,.03) 0 1px, transparent 1px 5px),
+    #fffaf0;
+  box-shadow: 0 24px 60px rgba(142,58,92,.22), inset 0 0 50px rgba(200,150,100,.18);
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(217,100,138,.3);
+  pointer-events: none;
+}
+
+/* Ribbon bow made from CSS shapes */
+.ribbon {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 26px;
+  height: 22px;
+  translate: -50% 0;
+  border-radius: 7px;
+  background: #d9779a;
+}
+.ribbon::before, .ribbon::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 52px;
+  height: 36px;
+  background: linear-gradient(135deg, #f4aec4, #d9779a);
+}
+.ribbon::before { right: 20px; border-radius: 80% 20% 20% 80%; rotate: 12deg; }
+.ribbon::after  { left: 20px;  border-radius: 20% 80% 80% 20%; rotate: -12deg; }
+
+.date { text-align: right; font-style: italic; opacity: .8; }
+h2 {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 6vw, 2.8rem);
+  margin: 6px 0 14px;
+}
+.letter-text, .signature {
+  font-family: var(--hand);
+  font-size: clamp(1.25rem, 3.8vw, 1.5rem);
+  line-height: 1.75;
+  color: #6d3550;
+}
+.letter-text { min-height: 12em; }
+.letter-text p { margin-bottom: .8em; }
+.letter-text p.typing::after {
+  content: "✒";
+  margin-left: 4px;
+  animation: blink .8s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.signature {
+  text-align: right;
+  white-space: pre-line;
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+.signature.show { opacity: 1; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.secret {
+  width: min(100%, 560px);
+  margin-top: 28px;
+  padding: 28px 24px;
+  text-align: center;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(217,205,243,.75));
+  box-shadow: 0 0 40px rgba(217,100,138,.35);
+  animation: pop .9s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+.big-heart {
+  font-size: 3.4rem;
+  color: var(--rose);
+  text-shadow: 0 0 22px var(--pink);
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+.secret p {
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   8. Small screens and reduced motion
+   ========================================================= */
+@media (max-width: 520px) {
+  .hero { padding-top: 64px; }
+  .stage { width: 96vw; min-width: 0; }
+  .envelope { width: 66%; }
+  .actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+}
